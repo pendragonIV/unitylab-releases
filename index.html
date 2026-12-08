@@ -3,262 +3,370 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
   <title>UnityLab — Download</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23218bff'/%3E%3Cstop offset='0.6' stop-color='%230055d4'/%3E%3Cstop offset='1' stop-color='%230c2c70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M35 12 17 35h13l-2 17 19-24H34z'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --border: #232b3b;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --badge-bg: rgba(59, 130, 246, 0.14);
-      --badge-text: #93c5fd;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --bg: #0b0b0e;
+      --fg: #f5f5f7;
+      --fg2: #d1d1d6;
+      --muted: #8e8e93;
+      --sep: rgba(255, 255, 255, 0.10);
+      --blue: #0a84ff;
+      --blue-h: #3399ff;
+      --blue-soft: rgba(10, 132, 255, 0.16);
+      --fill: rgba(120, 120, 128, 0.22);
+      --fill-h: rgba(120, 120, 128, 0.34);
+      --code-bg: rgba(255, 255, 255, 0.09);
+      --dl-shadow: 0 10px 28px rgba(10, 132, 255, 0.30);
     }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f5f5f7;
+        --fg: #1d1d1f;
+        --fg2: #3a3a3c;
+        --muted: #6e6e73;
+        --sep: rgba(60, 60, 67, 0.12);
+        --blue: #0071e3;
+        --blue-h: #0077ed;
+        --blue-soft: rgba(0, 113, 227, 0.11);
+        --fill: rgba(120, 120, 128, 0.13);
+        --fill-h: rgba(120, 120, 128, 0.22);
+        --code-bg: rgba(0, 0, 0, 0.06);
+        --dl-shadow: 0 10px 24px rgba(0, 113, 227, 0.24);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg2: #3a3a3c;
+      --muted: #6e6e73;
+      --sep: rgba(60, 60, 67, 0.12);
+      --blue: #0071e3;
+      --blue-h: #0077ed;
+      --blue-soft: rgba(0, 113, 227, 0.11);
+      --fill: rgba(120, 120, 128, 0.13);
+      --fill-h: rgba(120, 120, 128, 0.22);
+      --code-bg: rgba(0, 0, 0, 0.06);
+      --dl-shadow: 0 10px 24px rgba(0, 113, 227, 0.24);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #141c2c 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      line-height: 1.6;
+      flex-direction: column;
+      line-height: 1.5;
     }
-    .card {
+
+    .topbar {
       width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 32px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    }
-    .top {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
     }
     .brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+    }
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
+    .pill-btn {
+      height: 28px;
+      padding: 0 11px;
+      border: 0;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      white-space: nowrap;
-    }
-    .desc {
+      background: var(--fill);
       color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 24px;
-    }
-    .dl-btn {
-      display: flex;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 12px;
-      background: var(--accent);
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .pill-btn:hover { background: var(--fill-h); color: var(--fg); }
+    .pill-btn--icon { width: 28px; padding: 0; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 24px 64px;
+    }
+
+    .squircle {
+      width: 72px;
+      height: 72px;
+      border-radius: 23%;
+      background: linear-gradient(145deg, #218bff 0%, #0055d4 60%, #0c2c70 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.30),
+        0 14px 32px rgba(10, 132, 255, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+    }
+    .squircle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-top: 20px;
+    }
+
+    .sub {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 460px;
+      letter-spacing: -0.01em;
+    }
+
+    .dl-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
       color: #fff;
       text-decoration: none;
+      font-family: inherit;
+      font-size: 15.5px;
       font-weight: 600;
-      font-size: 16px;
-      transition: background 0.15s ease, transform 0.1s ease;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+      letter-spacing: -0.01em;
+      padding: 13.5px 32px;
+      box-shadow: var(--dl-shadow);
+      transition: background 140ms ease, transform 110ms ease, box-shadow 160ms ease;
     }
-    .dl-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .dl-btn:hover {
+      background: var(--blue-h);
+      transform: translateY(-1px);
+    }
+    .dl-btn:active { transform: scale(0.985); }
+
     .meta {
-      text-align: center;
-      color: var(--muted);
+      margin-top: 12px;
       font-size: 12.5px;
-      margin-top: 10px;
-      margin-bottom: 26px;
-    }
-    .steps {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-    .steps h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: var(--muted);
-      margin-bottom: 12px;
     }
-    ol {
+
+    .steps {
       list-style: none;
-      counter-reset: step;
+      width: 100%;
+      max-width: 720px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--sep);
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      text-align: left;
     }
-    li {
-      counter-increment: step;
+    .step {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 14px;
-      color: #d0d7de;
+      font-size: 13.5px;
+      color: var(--fg2);
+      line-height: 1.55;
     }
-    li::before {
-      content: counter(step);
+    .step-n {
       flex: 0 0 22px;
       height: 22px;
       border-radius: 50%;
-      background: #1f2937;
-      border: 1px solid var(--border);
-      color: var(--badge-text);
-      font-size: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
       font-weight: 700;
-      display: grid;
-      place-items: center;
-      margin-top: 2px;
-    }
-    code {
-      background: #1c2333;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: #c9d1d9;
-    }
-    .footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      font-size: 12.5px;
-      color: var(--muted);
+      justify-content: center;
+      margin-top: 1px;
     }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 3px 9px;
-      font-size: 12px;
-      cursor: pointer;
+    .step-t { flex: 1; min-width: 0; }
+    .step-t strong { font-weight: 600; color: var(--fg); }
+    .step-t code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: var(--fg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
     }
-    .lang-btn:hover { color: var(--text); border-color: #3b465c; }
+
+    @media (max-width: 680px) {
+      .topbar { padding: 16px 20px; }
+      main { padding: 18px 20px 44px; }
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 34px;
+        padding-top: 22px;
+      }
+      .dl-btn { width: 100%; max-width: 340px; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="top">
-      <div class="brand">
-        <div class="logo">UL</div>
-        <h1>UnityLab</h1>
-      </div>
-      <span class="badge" id="verBadge">v1.0.0</span>
+  <header class="topbar">
+    <span class="brand">UnityLab</span>
+    <div class="top-actions">
+      <button class="pill-btn pill-btn--icon" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+      <button class="pill-btn" id="langBtn" type="button">VI</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="squircle" aria-hidden="true">
+      <svg width="33" height="33" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13.5 2.5 5 13.5h6l-1 8 9-11.5h-6z"/>
+      </svg>
     </div>
 
-    <p class="desc" id="desc">
-      Kết nối AI coding agent (Claude Code, Codex, Antigravity, Cursor) trực tiếp với Unity Editor — hot-reload C# ~0.2s, kiểm thử Play mode, chụp ảnh UI và chỉnh sửa scene/prefab.
-    </p>
+    <h1>UnityLab</h1>
+    <p class="sub" id="sub">Điều khiển Unity Editor bằng AI — vá nóng C# ~0.2s.</p>
 
-    <a class="dl-btn" id="dlBtn" href="https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.0/UnityLab-1.0.0.unitypackage">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span id="dlLabel">Tải UnityLab v1.0.0 (.unitypackage)</span>
+    <a class="dl-btn" id="dlBtn" href="https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.1/UnityLab-1.0.1.unitypackage">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/>
+      </svg>
+      <span id="dlLabel">Tải UnityLab v1.0.1</span>
     </a>
-    <div class="meta" id="meta">Windows 10/11 (x64) · Unity 6 (6000.0+) · 49.0 MB · Không cần cài thêm gì</div>
 
-    <section class="steps">
-      <h2 id="stepsTitle">Cài đặt trong 1 bước</h2>
-      <ol id="stepsList">
-        <li>Mở project Unity 6 của bạn, <strong>click đúp</strong> vào file <code>.unitypackage</code> vừa tải và bấm <strong>Import</strong>.</li>
-        <li>Nếu hộp thoại kết nối AI app (Claude Code, Codex, Antigravity, Cursor) hiện lên, bấm <strong>Connect</strong> rồi mở phiên chat mới.</li>
-        <li>Xong! Khi có bản mới, cửa sổ <strong>UnityLab</strong> sẽ tự thông báo — chỉ cần bấm <strong>Update now</strong>.</li>
-      </ol>
-    </section>
+    <div class="meta" id="meta">Windows x64 · Unity 6+ · 48.9 MB</div>
 
-    <div class="footer">
-      <span id="footNote">Tự động cập nhật có chữ ký số · Chạy cục bộ 100%</span>
-      <button class="lang-btn" id="langBtn" type="button">English</button>
-    </div>
+    <ol class="steps" id="stepsList"></ol>
   </main>
 
   <script>
     const state = {
       lang: 'vi',
-      version: '1.0.0',
-      sizeMB: '49.0 MB',
-      downloadUrl: 'https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.0/UnityLab-1.0.0.unitypackage',
+      version: '1.0.1',
+      sizeMB: '48.9 MB',
+      downloadUrl: 'https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.1/UnityLab-1.0.1.unitypackage',
     };
+
+    try {
+      const savedLang = localStorage.getItem('unitylab.lang');
+      if (savedLang === 'en' || savedLang === 'vi') state.lang = savedLang;
+      const savedTheme = localStorage.getItem('unitylab.theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
 
     const copy = {
       vi: {
-        desc: 'Kết nối AI coding agent (Claude Code, Codex, Antigravity, Cursor) trực tiếp với Unity Editor — hot-reload C# ~0.2s, kiểm thử Play mode, chụp ảnh UI và chỉnh sửa scene/prefab.',
-        dl: (v) => `Tải UnityLab v${v} (.unitypackage)`,
-        meta: (s) => `Windows 10/11 (x64) · Unity 6 (6000.0+) · ${s} · Không cần cài thêm gì`,
-        stepsTitle: 'Cài đặt trong 1 bước',
+        sub: 'Điều khiển Unity Editor bằng AI — vá nóng C# ~0.2s.',
+        dl: (v) => `Tải UnityLab v${v}`,
+        meta: (s) => `Windows x64 · Unity 6+ · ${s}`,
         steps: [
-          'Mở project Unity 6 của bạn, <strong>click đúp</strong> vào file <code>.unitypackage</code> vừa tải và bấm <strong>Import</strong>.',
-          'Nếu hộp thoại kết nối AI app (Claude Code, Codex, Antigravity, Cursor) hiện lên, bấm <strong>Connect</strong> rồi mở phiên chat mới.',
-          'Xong! Khi có bản mới, cửa sổ <strong>UnityLab</strong> sẽ tự thông báo — chỉ cần bấm <strong>Update now</strong>.',
+          'Mở Unity 6, click đúp <code>.unitypackage</code> rồi bấm <strong>Import</strong>.',
+          'Bấm <strong>Connect</strong> khi hộp thoại nối app AI hiện lên.',
+          'Xong — khi có bản mới chỉ cần bấm <strong>Update now</strong>.',
         ],
-        foot: 'Tự động cập nhật có chữ ký số · Chạy cục bộ 100%',
-        btn: 'English',
+        langTitle: 'Switch to English',
+        themeTitle: 'Đổi giao diện Sáng / Tối',
       },
       en: {
-        desc: 'Connects AI coding agents (Claude Code, Codex, Antigravity, Cursor) directly to the Unity Editor — ~0.2s C# hot reload, Play-mode testing, UI screenshots, and scene/prefab editing.',
-        dl: (v) => `Download UnityLab v${v} (.unitypackage)`,
-        meta: (s) => `Windows 10/11 (x64) · Unity 6 (6000.0+) · ${s} · Zero prerequisites`,
-        stepsTitle: '1-Step Install',
+        sub: 'Drive Unity Editor with AI — ~0.2s C# hot reload.',
+        dl: (v) => `Download UnityLab v${v}`,
+        meta: (s) => `Windows x64 · Unity 6+ · ${s}`,
         steps: [
-          'Open your Unity 6 project, <strong>double-click</strong> the downloaded <code>.unitypackage</code>, and click <strong>Import</strong>.',
-          'When prompted to connect detected AI apps (Claude Code, Codex, Antigravity, Cursor), click <strong>Connect</strong> and start a new chat session.',
-          'Done! Future updates appear inside the <strong>UnityLab</strong> window — just click <strong>Update now</strong>.',
+          'Open Unity 6, double-click <code>.unitypackage</code>, click <strong>Import</strong>.',
+          'Click <strong>Connect</strong> when prompted to link your AI app.',
+          'Done — future updates are one click with <strong>Update now</strong>.',
         ],
-        foot: 'Signed auto-updates · 100% local execution',
-        btn: 'Tiếng Việt',
+        langTitle: 'Chuyển sang Tiếng Việt',
+        themeTitle: 'Toggle Light / Dark',
       },
     };
+
+    const icSun = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const icMoon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+
+    function isLight() {
+      const t = document.documentElement.dataset.theme;
+      if (t === 'light') return true;
+      if (t === 'dark') return false;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    }
 
     function render() {
       const c = copy[state.lang];
       document.documentElement.lang = state.lang;
-      document.getElementById('verBadge').textContent = 'v' + state.version;
-      document.getElementById('desc').textContent = c.desc;
+      document.getElementById('sub').textContent = c.sub;
       document.getElementById('dlBtn').href = state.downloadUrl;
       document.getElementById('dlLabel').textContent = c.dl(state.version);
       document.getElementById('meta').textContent = c.meta(state.sizeMB);
-      document.getElementById('stepsTitle').textContent = c.stepsTitle;
-      document.getElementById('stepsList').innerHTML = c.steps.map((s) => '<li>' + s + '</li>').join('');
-      document.getElementById('footNote').textContent = c.foot;
-      document.getElementById('langBtn').textContent = c.btn;
+      document.getElementById('stepsList').innerHTML = c.steps
+        .map((s, i) => `<li class="step"><span class="step-n">${i + 1}</span><span class="step-t">${s}</span></li>`)
+        .join('');
+
+      const langBtn = document.getElementById('langBtn');
+      langBtn.textContent = state.lang.toUpperCase();
+      langBtn.title = c.langTitle;
+
+      const themeBtn = document.getElementById('themeBtn');
+      themeBtn.innerHTML = isLight() ? icMoon : icSun;
+      themeBtn.title = c.themeTitle;
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
       state.lang = state.lang === 'vi' ? 'en' : 'vi';
+      try { localStorage.setItem('unitylab.lang', state.lang); } catch {}
       render();
     });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = isLight() ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('unitylab.theme', next); } catch {}
+      render();
+    });
+
+    render();
 
     fetch('./latest.json?t=' + Math.floor(Date.now() / 60000))
       .then((r) => (r.ok ? r.json() : null))
