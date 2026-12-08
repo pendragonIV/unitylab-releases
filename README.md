@@ -1,15 +1,16 @@
 # UnityLab
 
-Official releases for **UnityLab** (Windows 10/11 x64, Unity 6+). Source code is maintained in a private repository.
+👉 **[Trang tải chính thức (1 nút bấm)](https://pendragoniv.github.io/unitylab-releases/)**
 
-## Download
-- **[Download latest UnityLab .unitypackage](https://github.com/pendragonIV/unitylab-releases/releases/latest)**
+## Yêu cầu
+- **Windows 10 / 11 (x64)**
+- **Unity 6 (`6000.0` trở lên)**
+- Không cần cài thêm Node, .NET hay nhập license.
 
-## Install (1 step)
-1. Open your Unity 6 project.
-2. Double-click `UnityLab-1.0.0.unitypackage` and click **Import**.
-   - Nothing else to install (no Node.js, no .NET, no license key).
-   - UnityLab sets itself up automatically and connects your AI coding assistant (Claude Code, Codex, Antigravity, Cursor).
+## Cài đặt
+1. Tải `UnityLab-*.unitypackage` tại **[trang tải chính thức](https://pendragoniv.github.io/unitylab-releases/)** (hoặc [Releases](https://github.com/pendragonIV/unitylab-releases/releases/latest)).
+2. Mở project Unity 6 → **click đúp** file `.unitypackage` → bấm **Import** (bấm **Connect** nếu hiện hộp thoại nối app AI).
+3. Mở Claude Code, Codex, Antigravity hoặc Cursor trong thư mục project và sử dụng ngay.
 
-## Update
-When a new version is available, click **Update now** in the **UnityLab** window (or run `.\unitylab.cmd update`).
+## Cập nhật
+Khi có bản mới, bấm **Update now** trong cửa sổ **UnityLab** (hoặc chạy `.\unitylab.cmd update`).
