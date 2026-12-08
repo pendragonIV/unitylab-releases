@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UnityLab — Download</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --border: #232b3b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --badge-bg: rgba(59, 130, 246, 0.14);
+      --badge-text: #93c5fd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #141c2c 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      white-space: nowrap;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    }
+    .dl-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .meta {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 10px;
+      margin-bottom: 26px;
+    }
+    .steps {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .steps h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    ol {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+    }
+    li {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #d0d7de;
+    }
+    li::before {
+      content: counter(step);
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1f2937;
+      border: 1px solid var(--border);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    code {
+      background: #1c2333;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: #c9d1d9;
+    }
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--text); border-color: #3b465c; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">UL</div>
+        <h1>UnityLab</h1>
+      </div>
+      <span class="badge" id="verBadge">v1.0.0</span>
+    </div>
+
+    <p class="desc" id="desc">
+      Kết nối AI coding agent (Claude Code, Codex, Antigravity, Cursor) trực tiếp với Unity Editor — hot-reload C# ~0.2s, kiểm thử Play mode, chụp ảnh UI và chỉnh sửa scene/prefab.
+    </p>
+
+    <a class="dl-btn" id="dlBtn" href="https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.0/UnityLab-1.0.0.unitypackage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="dlLabel">Tải UnityLab v1.0.0 (.unitypackage)</span>
+    </a>
+    <div class="meta" id="meta">Windows 10/11 (x64) · Unity 6 (6000.0+) · 49.0 MB · Không cần cài thêm gì</div>
+
+    <section class="steps">
+      <h2 id="stepsTitle">Cài đặt trong 1 bước</h2>
+      <ol id="stepsList">
+        <li>Mở project Unity 6 của bạn, <strong>click đúp</strong> vào file <code>.unitypackage</code> vừa tải và bấm <strong>Import</strong>.</li>
+        <li>Nếu hộp thoại kết nối AI app (Claude Code, Codex, Antigravity, Cursor) hiện lên, bấm <strong>Connect</strong> rồi mở phiên chat mới.</li>
+        <li>Xong! Khi có bản mới, cửa sổ <strong>UnityLab</strong> sẽ tự thông báo — chỉ cần bấm <strong>Update now</strong>.</li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      <span id="footNote">Tự động cập nhật có chữ ký số · Chạy cục bộ 100%</span>
+      <button class="lang-btn" id="langBtn" type="button">English</button>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      lang: 'vi',
+      version: '1.0.0',
+      sizeMB: '49.0 MB',
+      downloadUrl: 'https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.0/UnityLab-1.0.0.unitypackage',
+    };
+
+    const copy = {
+      vi: {
+        desc: 'Kết nối AI coding agent (Claude Code, Codex, Antigravity, Cursor) trực tiếp với Unity Editor — hot-reload C# ~0.2s, kiểm thử Play mode, chụp ảnh UI và chỉnh sửa scene/prefab.',
+        dl: (v) => `Tải UnityLab v${v} (.unitypackage)`,
+        meta: (s) => `Windows 10/11 (x64) · Unity 6 (6000.0+) · ${s} · Không cần cài thêm gì`,
+        stepsTitle: 'Cài đặt trong 1 bước',
+        steps: [
+          'Mở project Unity 6 của bạn, <strong>click đúp</strong> vào file <code>.unitypackage</code> vừa tải và bấm <strong>Import</strong>.',
+          'Nếu hộp thoại kết nối AI app (Claude Code, Codex, Antigravity, Cursor) hiện lên, bấm <strong>Connect</strong> rồi mở phiên chat mới.',
+          'Xong! Khi có bản mới, cửa sổ <strong>UnityLab</strong> sẽ tự thông báo — chỉ cần bấm <strong>Update now</strong>.',
+        ],
+        foot: 'Tự động cập nhật có chữ ký số · Chạy cục bộ 100%',
+        btn: 'English',
+      },
+      en: {
+        desc: 'Connects AI coding agents (Claude Code, Codex, Antigravity, Cursor) directly to the Unity Editor — ~0.2s C# hot reload, Play-mode testing, UI screenshots, and scene/prefab editing.',
+        dl: (v) => `Download UnityLab v${v} (.unitypackage)`,
+        meta: (s) => `Windows 10/11 (x64) · Unity 6 (6000.0+) · ${s} · Zero prerequisites`,
+        stepsTitle: '1-Step Install',
+        steps: [
+          'Open your Unity 6 project, <strong>double-click</strong> the downloaded <code>.unitypackage</code>, and click <strong>Import</strong>.',
+          'When prompted to connect detected AI apps (Claude Code, Codex, Antigravity, Cursor), click <strong>Connect</strong> and start a new chat session.',
+          'Done! Future updates appear inside the <strong>UnityLab</strong> window — just click <strong>Update now</strong>.',
+        ],
+        foot: 'Signed auto-updates · 100% local execution',
+        btn: 'Tiếng Việt',
+      },
+    };
+
+    function render() {
+      const c = copy[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById('verBadge').textContent = 'v' + state.version;
+      document.getElementById('desc').textContent = c.desc;
+      document.getElementById('dlBtn').href = state.downloadUrl;
+      document.getElementById('dlLabel').textContent = c.dl(state.version);
+      document.getElementById('meta').textContent = c.meta(state.sizeMB);
+      document.getElementById('stepsTitle').textContent = c.stepsTitle;
+      document.getElementById('stepsList').innerHTML = c.steps.map((s) => '<li>' + s + '</li>').join('');
+      document.getElementById('footNote').textContent = c.foot;
+      document.getElementById('langBtn').textContent = c.btn;
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'vi' ? 'en' : 'vi';
+      render();
+    });
+
+    fetch('./latest.json?t=' + Math.floor(Date.now() / 60000))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !d.version || !d.downloadUrl) return;
+        state.version = d.version;
+        state.sizeMB = d.sizeMB || state.sizeMB;
+        state.downloadUrl = d.downloadUrl;
+        render();
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
