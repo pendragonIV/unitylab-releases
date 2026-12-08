@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0",
-  "releasedAt": "2026-12-08T10:53:16.887Z",
-  "fileName": "UnityLab-1.0.0.unitypackage",
-  "sizeBytes": 51332598,
-  "sizeMB": "49.0 MB",
-  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.0/UnityLab-1.0.0.unitypackage",
+  "version": "1.0.1",
+  "releasedAt": "2026-12-08T14:50:13.531Z",
+  "fileName": "UnityLab-1.0.1.unitypackage",
+  "sizeBytes": 51278420,
+  "sizeMB": "48.9 MB",
+  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.1/UnityLab-1.0.1.unitypackage",
   "notes": [
-    "UnityLab 1.0.0: official Windows x64 release for Unity 6+.",
+    "UnityLab 1.0.1: official Windows x64 release for Unity 6+.",
     "Fast C# hot reload, Play-mode checks with screenshots, scene/prefab/UI automation, and signed one-click auto-update."
   ]
 }
