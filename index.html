@@ -151,16 +151,8 @@
       margin-top: 20px;
     }
 
-    .sub {
-      font-size: 16.5px;
-      color: var(--muted);
-      margin-top: 10px;
-      max-width: 460px;
-      letter-spacing: -0.01em;
-    }
-
     .dl-btn {
-      margin-top: 28px;
+      margin-top: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -265,7 +257,6 @@
     </div>
 
     <h1>UnityLab</h1>
-    <p class="sub" id="sub">Điều khiển Unity Editor bằng AI — vá nóng C# ~0.2s.</p>
 
     <a class="dl-btn" id="dlBtn" href="https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.1/UnityLab-1.0.1.unitypackage">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -298,24 +289,22 @@
 
     const copy = {
       vi: {
-        sub: 'Điều khiển Unity Editor bằng AI — vá nóng C# ~0.2s.',
         dl: (v) => `Tải UnityLab v${v}`,
         meta: (s) => `Windows x64 · Unity 6+ · ${s}`,
         steps: [
           'Mở Unity 6, click đúp <code>.unitypackage</code> rồi bấm <strong>Import</strong>.',
-          'Bấm <strong>Connect</strong> khi hộp thoại nối app AI hiện lên.',
+          'Bấm <strong>Connect</strong> khi hộp thoại thiết lập hiện lên.',
           'Xong — khi có bản mới chỉ cần bấm <strong>Update now</strong>.',
         ],
         langTitle: 'Switch to English',
         themeTitle: 'Đổi giao diện Sáng / Tối',
       },
       en: {
-        sub: 'Drive Unity Editor with AI — ~0.2s C# hot reload.',
         dl: (v) => `Download UnityLab v${v}`,
         meta: (s) => `Windows x64 · Unity 6+ · ${s}`,
         steps: [
           'Open Unity 6, double-click <code>.unitypackage</code>, click <strong>Import</strong>.',
-          'Click <strong>Connect</strong> when prompted to link your AI app.',
+          'Click <strong>Connect</strong> when the setup prompt appears.',
           'Done — future updates are one click with <strong>Update now</strong>.',
         ],
         langTitle: 'Chuyển sang Tiếng Việt',
@@ -336,7 +325,6 @@
     function render() {
       const c = copy[state.lang];
       document.documentElement.lang = state.lang;
-      document.getElementById('sub').textContent = c.sub;
       document.getElementById('dlBtn').href = state.downloadUrl;
       document.getElementById('dlLabel').textContent = c.dl(state.version);
       document.getElementById('meta').textContent = c.meta(state.sizeMB);
