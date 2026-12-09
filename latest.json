@@ -1,12 +1,13 @@
 {
-  "version": "1.0.2",
-  "releasedAt": "2026-12-09T02:06:17.709Z",
-  "fileName": "UnityLab-1.0.2.unitypackage",
-  "sizeBytes": 52010745,
-  "sizeMB": "49.6 MB",
-  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.2/UnityLab-1.0.2.unitypackage",
+  "version": "1.0.3",
+  "releasedAt": "2026-12-09T04:32:32.303Z",
+  "fileName": "UnityLab-1.0.3.unitypackage",
+  "sizeBytes": 37874893,
+  "sizeMB": "36.1 MB",
+  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.3/UnityLab-1.0.3.unitypackage",
   "notes": [
-    "UnityLab 1.0.2: official Windows x64 release for Unity 6+.",
-    "Fast C# hot reload, Play-mode checks with screenshots, scene/prefab/UI automation, and signed one-click auto-update."
+    "UnityLab 1.0.3: Windows x64 release for Unity 6+ with ~6x smaller updates (~2.4 MB) and every package asset strictly under 50 MB (split tools + node, dynamic Roslyn from Unity 6, Brotli ULBC v3).",
+    "HotPatch exits automatically when Unity closes (no %LOCALAPPDATA%\\UnityLab lock), headless Unity auto-exits when idle (15 min default) with down --if-headless for studio batch builds.",
+    "Zero-prompt CI/unattended install (UNITYLAB_NONINTERACTIVE=1), reliable open-Editor .unitypackage setup & Node 20+ detection, @AGENTS.md deduplication in CLAUDE.md, --slim package option, and clean internal studio EULA."
   ]
 }
