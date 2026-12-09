@@ -1,13 +1,13 @@
 {
-  "version": "1.0.3",
-  "releasedAt": "2026-12-09T04:32:32.303Z",
-  "fileName": "UnityLab-1.0.3.unitypackage",
-  "sizeBytes": 37874893,
-  "sizeMB": "36.1 MB",
-  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.0.3/UnityLab-1.0.3.unitypackage",
+  "version": "1.1.0",
+  "releasedAt": "2026-12-09T07:28:49.121Z",
+  "fileName": "UnityLab-1.1.0.unitypackage",
+  "sizeBytes": 2233614,
+  "sizeMB": "2.1 MB",
+  "downloadUrl": "https://github.com/pendragonIV/unitylab-releases/releases/download/v1.1.0/UnityLab-1.1.0.unitypackage",
   "notes": [
-    "UnityLab 1.0.3: Windows x64 release for Unity 6+ with ~6x smaller updates (~2.4 MB) and every package asset strictly under 50 MB (split tools + node, dynamic Roslyn from Unity 6, Brotli ULBC v3).",
-    "HotPatch exits automatically when Unity closes (no %LOCALAPPDATA%\\UnityLab lock), headless Unity auto-exits when idle (15 min default) with down --if-headless for studio batch builds.",
-    "Zero-prompt CI/unattended install (UNITYLAB_NONINTERACTIVE=1), reliable open-Editor .unitypackage setup & Node 20+ detection, @AGENTS.md deduplication in CLAUDE.md, --slim package option, and clean internal studio EULA."
+    "UnityLab 1.1.0: Zero-Node native Rust CLI, MCP server (39/39 tools), Hot-on-Save watcher & signed updater in a single ~1.9 MB binary — full .unitypackage shrunk to ~2 MB (18x smaller than v1.0.3, 26x smaller than v1.0.2, zero Node.js required).",
+    "7.6x faster MCP startup (~25 ms vs ~190 ms), 9.1x lower MCP idle RAM (~7 MB vs ~64 MB), and up to 4.7x-6.2x faster offline CLI queries (overview, refs).",
+    "Unity Editor setup, HotPatch auto-warm, Hot-on-Save watcher, and AI MCP registration run native unitylab.exe directly (no \"Node.js 20+ is required\" prompts), with seamless 1-click upgrade compatibility from v1.0.x."
   ]
 }
